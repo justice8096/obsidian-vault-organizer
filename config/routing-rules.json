@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "tags": ["retirement", "finance"],
+      "folder": "Retirement"
+    },
+    {
+      "tags": ["software", "coding", "dev"],
+      "folder": "SoftwarePractices"
+    },
+    {
+      "tags": ["tarot", "cards"],
+      "folder": "TarotCardProject"
+    },
+    {
+      "tags": ["research"],
+      "folder": "Research"
+    }
+  ],
+  "defaultFolder": "Inbox",
+  "sourceFolder": "Unsorted",
+  "vaultPath": "~/ObsidianVault",
+  "options": {
+    "createIndexes": true,
+    "injectWikilinks": false,
+    "dryRun": true
+  }
+}
