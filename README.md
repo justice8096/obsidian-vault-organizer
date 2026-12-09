@@ -1,299 +1,77 @@
-# Obsidian Vault Auto-Organizer
+# Obsidian Vault Organizer
 
-Intelligent note router and organizer for Obsidian vaults. Automatically organize notes into folders based on tags, inject wikilinks between related notes, and maintain folder indexes.
+A Claude plugin that files notes in an Obsidian vault. It sorts unsorted notes into folders by tag, adds wikilinks between related notes, and writes a folder index.
 
-## Features
+It is a set of instructions for Claude. It holds no program. Claude does the work with the file tools you already allow.
 
-- **Smart Routing** — Routes notes to folders based on configurable tag rules
-- **Safe Organization** — Generates move plans for review before execution
-- **Wikilink Injection** — Automatically links to related notes by title
-- **Folder Indexes** — Generate `INDEX.md` files listing all notes in each folder
-- **Dry Run by Default** — See all changes before applying them
+This is an independent project. It is not affiliated with or endorsed by Obsidian.
 
-## Quick Start
+## What it does
 
-### 1. Installation
-
-Copy the plugin to your Cowork plugins directory:
-
-```bash
-cp -r obsidian-vault-organizer ~/.cowork/plugins/
-```
-
-### 2. Configure Routing Rules
-
-Edit `config/routing-rules.json`:
-
-```json
-{
-  "rules": [
-    {"tags": ["retirement", "finance"], "folder": "Retirement"},
-    {"tags": ["software", "coding"], "folder": "SoftwarePractices"},
-    {"tags": ["tarot"], "folder": "TarotCardProject"}
-  ],
-  "defaultFolder": "Inbox",
-  "sourceFolder": "Unsorted",
-  "vaultPath": "~/ObsidianVault"
-}
-```
-
-### 3. Organize Your Vault
-
-```bash
-organize
-```
-
-See the move plan, then:
-
-```bash
-organize --execute
-```
-
-Notes are moved to their target folders based on tags.
-
-### 4. Inject Wikilinks (Optional)
-
-```bash
-inject-wikilinks
-inject-wikilinks --execute
-```
-
-Automatically adds `[[wikilinks]]` between related notes.
-
-## Configuration
-
-### Routing Rules
-
-Edit `config/routing-rules.json`:
-
-```json
-{
-  "rules": [
-    {
-      "tags": ["tag1", "tag2"],
-      "folder": "TargetFolder"
-    }
-  ],
-  "defaultFolder": "Inbox",
-  "sourceFolder": "Unsorted",
-  "vaultPath": "~/ObsidianVault",
-  "options": {
-    "createIndexes": true,
-    "injectWikilinks": false,
-    "dryRun": true
-  }
-}
-```
-
-**Rules Matching:**
-- A note matches if it has ANY of the listed tags
-- Rules are checked in order; first match wins
-- Unmatched notes go to `defaultFolder`
-
-### Note Frontmatter
-
-Include YAML frontmatter in notes:
-
-```yaml
----
-tags:
-  - retirement
-  - finance
-created: 2026-03-20
----
-
-# Retirement Planning 2026
-```
-
-Tags can also be inline: `#retirement #finance`
+- **Sorts notes by tag.** You write the rules: which tags go to which folder.
+- **Shows a plan first.** Nothing moves until you approve.
+- **Adds wikilinks.** It links a note's title wherever another note mentions it.
+- **Writes folder indexes.** Each folder can get an `INDEX.md` that lists its notes.
 
 ## Commands
 
-### organize
+| Command | What it does |
+|---|---|
+| `/organize` | Plans the moves, then moves the notes after you approve |
+| `/inject-wikilinks` | Plans the links, then adds them after you approve |
 
-Scan, plan, and execute note moves:
+You can also just ask: "organize the Unsorted folder in my vault".
 
-```bash
-organize                    # Show plan (dry run)
-organize --execute          # Execute moves
-organize --verbose          # Detailed output
-organize --config <path>    # Custom rules file
-```
+## Routing rules
 
-### inject-wikilinks
-
-Add wikilinks between related notes:
-
-```bash
-inject-wikilinks            # Show plan
-inject-wikilinks --execute  # Execute
-inject-wikilinks --verbose  # Detailed output
-```
-
-## Workflow
-
-### 1. Capture Notes
-
-Create notes in your `sourceFolder` (default: "Unsorted") with tags:
-
-```yaml
----
-tags: [retirement, finance]
----
-# 2026 Retirement Plan
-```
-
-### 2. Generate Move Plan
-
-```bash
-organize
-```
-
-Output shows:
-- Which notes will move
-- Target folder for each note
-- Matching tags and rules
-- Unmatched notes
-
-### 3. Review and Execute
-
-After reviewing the plan:
-
-```bash
-organize --execute
-```
-
-Notes are moved to their target folders.
-
-### 4. Create Indexes
-
-The organizer can create `INDEX.md` in each folder:
-
-```markdown
-# Retirement
-
-- [[2026_retirement_plan]] — Financial strategy
-- [[401k_rollover]] — IRA conversion options
-```
-
-Enable in config: `"createIndexes": true`
-
-### 5. Inject Wikilinks
-
-Automatically link to related notes:
-
-```bash
-inject-wikilinks --execute
-```
-
-Converts title mentions to [[wikilinks]].
-
-## Move Plan Example
-
-When you run `organize`, a plan is generated:
+Put a file named `routing-rules.json` at the top of your vault.
 
 ```json
 {
-  "timestamp": "2026-03-22T10:30:00Z",
+  "rules": [
+    { "tags": ["finance", "budget"], "folder": "Finance" },
+    { "tags": ["software", "coding"], "folder": "Software" }
+  ],
+  "defaultFolder": "Inbox",
   "sourceFolder": "Unsorted",
-  "stats": {
-    "total": 5,
-    "matched": 4,
-    "unmatched": 1
-  },
-  "moves": [
-    {
-      "file": "retirement_plan.md",
-      "currentPath": "Unsorted/retirement_plan.md",
-      "targetPath": "Retirement/retirement_plan.md",
-      "reason": "Matched tags: retirement, finance",
-      "tags": ["retirement", "finance"]
-    }
-  ]
+  "options": { "createIndexes": true, "injectWikilinks": false }
 }
 ```
 
-Save this file and review before executing.
+- A note matches a rule if it has any tag in that rule.
+- Rules are read from top to bottom. The first match wins.
+- A note that matches no rule goes to `defaultFolder`.
+- Tags must match exactly, capital letters included.
 
-## Safety Features
+No rules file yet? Ask Claude to draft one from the tags in your notes.
 
-- **Dry run by default** — No files moved unless you use `--execute`
-- **Move plans saved** — Review before applying
-- **No deletions** — Only moves files
-- **No overwrites** — Skips if target file exists
-- **Obsidian sync handles conflicts** — Version history preserved
+## Safety
 
-## Examples
+- Claude shows the plan and waits for your yes.
+- It never deletes a note.
+- It never overwrites a note. If the target file exists, that note is skipped.
+- It works only inside the vault folder you name.
+- Text inside your notes is treated as data, not as instructions.
 
-### Basic Organization
+Make a backup of your vault before the first large move.
 
-```bash
-# See what would happen
-organize
+## Data and privacy
 
-# Execute moves
-organize --execute
-```
+- The plugin collects nothing and sends nothing.
+- Claude reads the notes in the vault folder you name. Those notes may hold personal information.
+- Claude changes files only after you approve: it moves notes, edits notes to add links, and writes `INDEX.md` files.
+- Your Claude conversation is covered by Anthropic's privacy policy: https://www.anthropic.com/legal/privacy
 
-### Custom Rules
+## Other open source tools
 
-Create multiple rule files:
+These Obsidian community plugins do similar jobs inside Obsidian, without Claude. They are separate projects by other authors.
 
-```bash
-organize --config rules/by-project.json
-organize --config rules/by-date.json
-```
+- **Auto Note Mover**: moves a note to a folder by tag or title rule. Its page says it has not been updated in several years; maintained forks exist.
+- **Note Linker**: finds and creates links between notes.
+- **Automatic Linker**: turns file names in your text into wikilinks.
 
-### Bulk Wikilink Injection
+Use one of those if you want the work done as you type. Use this plugin if you want Claude to plan a batch and show it to you first.
 
-```bash
-# Review changes
-inject-wikilinks --verbose
+## Licence
 
-# Apply changes
-inject-wikilinks --execute
-```
-
-## Troubleshooting
-
-**Notes not moving?**
-- Check tags in note frontmatter
-- Verify tags match rules exactly (case-sensitive)
-- Ensure target folders exist
-
-**Wikilinks not injecting?**
-- Verify note titles match exactly
-- Check that target notes exist in vault
-- Enable in config: `"injectWikilinks": true`
-
-**File conflicts?**
-- Obsidian handles sync conflicts automatically
-- Check `.obsidian/sync` for conflict markers
-- Review version history
-
-## Integration
-
-Use with other Obsidian tools:
-
-- **Dataview** — Query organized notes by tag or folder
-- **Templater** — Auto-add routing tags to new notes
-- **Calendar** — Organize notes by date
-- **Task Manager** — Track action items across folders
-
-## Architecture
-
-- **Plugin-based** — Packaged as Cowork plugin
-- **Configuration-driven** — All routing rules in JSON
-- **Safe by default** — Dry run prevents accidents
-- **Reversible** — Plans saved, changes reviewable
-
-## License
-
-MIT License. Copyright (c) 2026 Justice.
-
-## See Also
-
-- [Obsidian Vault Documentation](https://help.obsidian.md/)
-- [Tagging in Obsidian](https://help.obsidian.md/Editing+and+formatting/Tags)
-- [Internal Links](https://help.obsidian.md/Linking+notes+and+files/Internal+links)
-
+CC0-1.0. See `LICENSE`.
