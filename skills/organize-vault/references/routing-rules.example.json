@@ -1,0 +1,14 @@
+{
+  "rules": [
+    { "tags": ["finance", "budget"], "folder": "Finance" },
+    { "tags": ["software", "coding", "dev"], "folder": "Software" },
+    { "tags": ["research"], "folder": "Research" }
+  ],
+  "defaultFolder": "Inbox",
+  "sourceFolder": "Unsorted",
+  "options": {
+    "createIndexes": true,
+    "injectWikilinks": false,
+    "maxLinksPerFile": 50
+  }
+}
