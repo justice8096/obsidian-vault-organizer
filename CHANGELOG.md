@@ -12,3 +12,4 @@ Brought the plugin in line with the Anthropic plugin directory rules.
 - `CLAUDE.md` became `CONTRIBUTING.md`. The root `SKILL.md` stub is removed.
 - New: a build and gate for the directory edition, a check on every pull request, and a workflow that publishes to a `directory` branch on each version tag.
 - Line endings are set to LF.
+- Added an icon, a release workflow, and a README list of other open source tools that do similar jobs.

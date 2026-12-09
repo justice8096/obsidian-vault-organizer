@@ -62,6 +62,16 @@ Make a backup of your vault before the first large move.
 - Claude changes files only after you approve: it moves notes, edits notes to add links, and writes `INDEX.md` files.
 - Your Claude conversation is covered by Anthropic's privacy policy: https://www.anthropic.com/legal/privacy
 
+## Other open source tools
+
+These Obsidian community plugins do similar jobs inside Obsidian, without Claude. They are separate projects by other authors.
+
+- **Auto Note Mover**: moves a note to a folder by tag or title rule. Its page says it has not been updated in several years; maintained forks exist.
+- **Note Linker**: finds and creates links between notes.
+- **Automatic Linker**: turns file names in your text into wikilinks.
+
+Use one of those if you want the work done as you type. Use this plugin if you want Claude to plan a batch and show it to you first.
+
 ## Licence
 
 CC0-1.0. See `LICENSE`.
