@@ -50,6 +50,10 @@ version="$(field version)"
 [ -n "$version" ] || fail "manifest has no version"
 if [ -n "$expect" ] && [ "$expect" != "$version" ]; then fail "version is $version, expected $expect"; fi
 echo "$name" | grep -Eq '^[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?$' || fail "bad plugin name: $name"
+case "$name" in
+  claude-*|anthropic-*|anthropics-*|cc-plugin-*|claude|anthropic|anthropics|claude-code|claude-mods)
+    fail "plugin name '$name' is reserved: it reads as one of Anthropic's own" ;;
+esac
 if LC_ALL=C grep -q "$(printf '[^\t -~]')" "$manifest"; then fail "manifest has text that is not plain ASCII"; fi
 
 # 3. Files: allowed types, size, count.
