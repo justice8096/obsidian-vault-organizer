@@ -1,8 +1,0 @@
-{
-  "name": "obsidian-vault-organizer",
-  "version": "0.1.0",
-  "description": "Intelligent note organizer — analyzes content and tags, routes notes to correct folders, injects wikilinks, generates indexes",
-  "author": "justice8096",
-  "skills": ["skills/organize-vault"],
-  "commands": ["commands/organize.md", "commands/inject-wikilinks.md"]
-}
